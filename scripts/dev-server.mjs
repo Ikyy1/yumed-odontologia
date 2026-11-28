@@ -11,6 +11,38 @@ const mime = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8
 const reloadScript = `const stream = new EventSource('/__dev_events'); stream.onmessage = () => location.reload();`;
 const heartbeat = setInterval(() => clients.forEach(response => response.write(': heartbeat\n\n')), 20000);
 heartbeat.unref();
+
+// Navegadores podem pedir um trecho do MP4 antes de iniciar a reprodução.
+function sendVideo(request, response, body) {
+  const size = body.length;
+  const headers = {
+    'Accept-Ranges': 'bytes',
+    'Content-Type': 'video/mp4',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff'
+  };
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range || '');
+  if (request.method === 'HEAD' || !range || (!range[1] && !range[2])) {
+    response.writeHead(200, {...headers, 'Content-Length': size});
+    response.end(request.method === 'HEAD' ? undefined : body);
+    return;
+  }
+  const [, first, last] = range;
+  const start = first ? Number(first) : Math.max(0, size - Number(last));
+  const end = first && last ? Math.min(Number(last), size - 1) : size - 1;
+  if (start > end) {
+    response.writeHead(416, {...headers, 'Content-Range': `bytes */${size}`});
+    response.end();
+    return;
+  }
+  response.writeHead(206, {
+    ...headers,
+    'Content-Range': `bytes ${start}-${end}/${size}`,
+    'Content-Length': end - start + 1
+  });
+  response.end(body.subarray(start, end + 1));
+}
+
 const server = http.createServer(async (request, response) => {
   if (!['GET','HEAD'].includes(request.method)) { response.writeHead(405); response.end(); return; }
   try {
@@ -30,6 +62,10 @@ const server = http.createServer(async (request, response) => {
     if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
     let body = await readFile(file);
     const extension = path.extname(file).toLowerCase();
+    if (extension === '.mp4') {
+      sendVideo(request, response, body);
+      return;
+    }
     if (extension === '.html') body = Buffer.from(body.toString().replace('</body>', '<script src="/__dev_reload.js"></script></body>'));
     response.writeHead(200, {'Content-Type':mime[extension] || 'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
     response.end(request.method === 'HEAD' ? undefined : body);

@@ -7,6 +7,7 @@ Este é o código completo de um site odontológico aprovado pelo usuário. O pr
 - `dist/index.html`: página, quatro seções, cabeçalho em cápsula, mapa de demonstração e diálogos.
 - `dist/styles.css`: estilos e responsividade. A parte final contém os ajustes mais recentes de desktop, cabeçalho e remoção da numeração. Considere a cascata ao editar.
 - `dist/app.js`: destaques, comparadores de antes/depois, menu, galeria e formulário de demonstração.
+- `dist/hero-motion.js` controla a animação do dente na abertura. A imagem inicial e os dois vídeos estão em `dist/assets/hero-poster.webp`, `hero-intro.mp4` e `hero-loop.mp4`.
 - `dist/assets/`: imagens, fontes e favicon locais.
 - `index.html`: entrada do GitHub Pages, redireciona para `dist/index.html`. Preserve os caminhos relativos, porque o Pages publica sob `/yumed-odontologia/`.
 - `scripts/dev-server.mjs`: prévia local com recarga ao salvar; não é usado em produção.

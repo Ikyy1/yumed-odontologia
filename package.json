@@ -7,6 +7,6 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
-    "check": "node --check dist/app.js && node --check scripts/dev-server.mjs"
+    "check": "node --check dist/app.js && node --check dist/hero-motion.js && node --check scripts/dev-server.mjs"
   }
 }

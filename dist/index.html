@@ -9,17 +9,18 @@
   <meta property="og:description" content="Um conceito de cuidado para o seu sorriso. Conheça esta demonstração inspirada em odontologia e bem-estar.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:url" content="https://yumed-odontologia-care.smart-siren-9704.chatgpt.site">
-  <meta property="og:image" content="https://yumed-odontologia-care.smart-siren-9704.chatgpt.site/assets/hero.webp">
+  <meta property="og:url" content="https://ikyy1.github.io/yumed-odontologia/">
+  <meta property="og:image" content="https://ikyy1.github.io/yumed-odontologia/dist/assets/hero-poster.webp">
   <meta name="robots" content="noindex, nofollow">
   <title>YU.MED — Odontologia & Bem-estar</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/serif-regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/serif-italic.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/sans-regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/hero.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/hero-poster.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="hero-motion.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -37,9 +38,12 @@
 
   <main id="conteudo" class="site-shell">
     <section class="hero panel" id="inicio" aria-labelledby="hero-title">
-      <img class="hero-photo" src="assets/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Mulher sorrindo sob a luz do sol, em fotografia ilustrativa">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-poster.webp" width="1920" height="936" fetchpriority="high" alt="">
+        <video id="hero-intro" data-src="assets/hero-intro.mp4" muted playsinline preload="none" disablepictureinpicture></video>
+        <video id="hero-loop" data-src="assets/hero-loop.mp4" muted playsinline preload="none" loop disablepictureinpicture></video>
+      </div>
       <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-orbit" aria-hidden="true"></div>
       <header class="site-header">
         <a class="brand" href="#inicio" aria-label="YU.MED — início"><span>YU.MED</span><small>ODONTOLOGIA & BEM-ESTAR</small></a>
         <nav class="desktop-nav" aria-label="Navegação principal">
@@ -67,10 +71,15 @@
       </div>
       <button class="personal-glass" type="button" data-info="approach"><span>Um cuidado<br>personalizado<br>para cada sorriso.</span><span class="outline-arrow"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-arrow"/></svg></span></button>
       <div class="hero-bottom">
-        <div class="slide-selector" role="group" aria-label="Destaques da clínica">
-          <button type="button" data-slide="0" aria-label="Mais que um sorriso" aria-pressed="true"></button>
-          <button type="button" data-slide="1" aria-label="Seu sorriso, sua essência" aria-pressed="false"></button>
-          <button type="button" data-slide="2" aria-label="Bem-estar por inteiro" aria-pressed="false"></button>
+        <div class="hero-controls">
+          <div class="slide-selector" role="group" aria-label="Destaques da clínica">
+            <button type="button" data-slide="0" aria-label="Mais que um sorriso" aria-pressed="true"></button>
+            <button type="button" data-slide="1" aria-label="Seu sorriso, sua essência" aria-pressed="false"></button>
+            <button type="button" data-slide="2" aria-label="Bem-estar por inteiro" aria-pressed="false"></button>
+          </div>
+          <button class="motion-toggle" id="hero-motion-toggle" type="button" aria-label="Reproduzir animação" title="Reproduzir animação" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="play-icon" d="M8 5l11 7-11 7z"/><path class="pause-icon" d="M9 5v14M15 5v14"/></svg>
+          </button>
         </div>
         <button class="space-teaser" type="button" data-gallery><img src="assets/clinic.webp" width="1536" height="1024" alt=""><span>Um novo olhar<br>sobre o cuidado.<small>CONHEÇA O ESPAÇO</small></span><span class="gallery-icon"><svg aria-hidden="true" focusable="false" class="icon"><use href="#i-arrow"/></svg></span></button>
       </div>
