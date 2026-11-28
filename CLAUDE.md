@@ -35,6 +35,7 @@ Se houver navegador disponível, confira desktop e celular, especialmente 360, 3
 ## Atualizações online
 
 O repositório é `https://github.com/Ikyy1/yumed-odontologia`.
+A Vercel publica `dist` em **https://yumed-odontologia.vercel.app/**. O arquivo `vercel.json` direciona os links antigos com `/dist/` para os endereços atuais.
 A publicação automática está ativa em **https://ikyy1.github.io/yumed-odontologia/**, usando o GitHub Pages com **Deploy from a branch → main → /(root)**.
 
 Cada commit enviado à `main` gera uma nova publicação. Alterar arquivos somente no notebook atualiza a prévia local; para publicar, é necessário commit e push. A publicação pode levar alguns minutos. O endereço do GitHub Pages é separado da publicação anterior no Sites, que não é sincronizada automaticamente por este repositório.

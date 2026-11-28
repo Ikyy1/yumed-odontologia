@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/dist/index.html", "destination": "/", "permanent": true },
+    { "source": "/dist/:path*", "destination": "/:path*", "permanent": true },
+    { "source": "/ABRIR-SITE.html", "destination": "/", "permanent": true }
+  ]
+}
