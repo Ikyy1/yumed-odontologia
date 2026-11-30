@@ -77,3 +77,7 @@ Verificado no Chrome sem interface (360, 390, 768, 1024 e 1440px) com dados fict
 ## Atualização — avaliações ilustrativas
 
 A pedido do usuário, `dist/avaliacoes.js` passou a trazer cinco avaliações fictícias para exibir a seção enquanto não houver avaliações reais. Cada uma usa `ilustrativa: true`: o cartão mostra "Avaliação ilustrativa" no lugar da fonte, sem data, e a seção exibe a etiqueta "AVALIAÇÕES ILUSTRATIVAS" com o aviso "Comentários fictícios criados para esta demonstração. Não são de pacientes reais.", no mesmo padrão do mapa e das simulações de antes/depois. Não há média, total nem links do Google. Os textos tratam apenas da experiência de atendimento, sem prometer resultados clínicos. Ao receber avaliações reais, os exemplos devem ser apagados; a etiqueta some automaticamente quando nenhuma avaliação exibida for ilustrativa.
+
+## Atualização — cartões no estilo Google Maps
+
+As avaliações passaram a usar cartões iguais, no padrão dos comentários do Google Maps: avatar redondo com a inicial (cor definida pelo nome), nome e origem no topo, estrelas com a data ao lado, comentário em fonte sem serifa com "Ler mais" após cinco linhas. A grade tem três colunas no computador, duas até 1000px e uma até 650px; cada cartão mantém a altura do próprio texto. O depoimento em destaque da versão anterior foi removido. A etiqueta "AVALIAÇÕES ILUSTRATIVAS" e o aviso continuam iguais.

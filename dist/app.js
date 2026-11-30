@@ -243,13 +243,13 @@
     };
 
     const list = $('#reviews-list', section);
+    const AVATAR_COLORS = ['#1f5f6b', '#7a5c3e', '#3e5f8a', '#8a4f5c', '#4f6b3e', '#5b4a8a'];
     const items = reviews.map((review, index) => {
       const rating = Number(review.nota);
       const author = clean(review.nome);
       const item = element('li', 'review');
       item.hidden = index >= INITIAL;
-      // O primeiro depoimento fica em destaque; os outros viram cartões ao lado.
-      if (index === 0 && reviews.length > 1) item.classList.add('is-featured');
+      // Cartão no padrão do Google Maps: autor no topo, estrelas e data, comentário e "Ler mais".
       const card = element('figure', 'review-card');
       card.tabIndex = -1;
       const ratingLine = element('p', 'review-rating');
@@ -258,6 +258,12 @@
       starRow.setAttribute('aria-hidden', 'true');
       starRow.innerHTML = stars(rating);
       ratingLine.append(starRow);
+      const date = formatDate(review.data);
+      if (date) {
+        const time = element(date.datetime ? 'time' : 'span', 'review-date', date.text);
+        if (date.datetime) time.dateTime = date.datetime;
+        ratingLine.append(time);
+      }
       const quote = element('blockquote', 'review-quote');
       const text = element('p', 'review-text', clean(review.comentario));
       text.id = `review-text-${index + 1}`;
@@ -269,33 +275,17 @@
       toggle.setAttribute('aria-controls', text.id);
       toggle.append(element('span', 'review-toggle-label', 'Ler mais'), element('span', 'sr-only', ` o comentário de ${author}`));
       const caption = element('figcaption', 'review-author');
-      // Iniciais do nome (ex.: "Mariana S." → "MS"), só decorativas.
-      const initials = author.split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0].toUpperCase()).join('');
-      const avatar = element('span', 'review-avatar', initials);
+      // Avatar com a inicial do nome, como no Google Maps. A cor vem do nome, então cada pessoa mantém a sua.
+      const avatar = element('span', 'review-avatar', author.charAt(0).toUpperCase());
       avatar.setAttribute('aria-hidden', 'true');
+      avatar.style.setProperty('--avatar', AVATAR_COLORS[[...author].reduce((sum, char) => sum + char.codePointAt(0), 0) % AVATAR_COLORS.length]);
       const who = element('span', 'review-who');
       who.append(element('strong', '', author));
-      caption.append(avatar, who);
-      const date = formatDate(review.data);
       // Exemplos fictícios nunca exibem uma fonte real (como "Google"): aparecem sempre identificados.
       const source = review.ilustrativa ? 'Avaliação ilustrativa' : clean(review.fonte);
-      if (date || source) {
-        const meta = element('span', 'review-meta');
-        if (date) {
-          const time = element(date.datetime ? 'time' : 'span', '', date.text);
-          if (date.datetime) time.dateTime = date.datetime;
-          meta.append(time);
-        }
-        if (date && source) meta.append(' · ');
-        if (source) meta.append(source);
-        who.append(meta);
-      }
-      if (item.classList.contains('is-featured')) {
-        const mark = element('span', 'review-mark', '“');
-        mark.setAttribute('aria-hidden', 'true');
-        card.append(mark);
-      }
-      card.append(ratingLine, quote, toggle, caption);
+      if (source) who.append(element('span', 'review-meta', source));
+      caption.append(avatar, who);
+      card.append(caption, ratingLine, quote, toggle);
       item.append(card);
       return item;
     });
