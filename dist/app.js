@@ -248,6 +248,8 @@
       const author = clean(review.nome);
       const item = element('li', 'review');
       item.hidden = index >= INITIAL;
+      // O primeiro depoimento fica em destaque; os outros viram cartões ao lado.
+      if (index === 0 && reviews.length > 1) item.classList.add('is-featured');
       const card = element('figure', 'review-card');
       card.tabIndex = -1;
       const ratingLine = element('p', 'review-rating');
@@ -267,7 +269,13 @@
       toggle.setAttribute('aria-controls', text.id);
       toggle.append(element('span', 'review-toggle-label', 'Ler mais'), element('span', 'sr-only', ` o comentário de ${author}`));
       const caption = element('figcaption', 'review-author');
-      caption.append(element('strong', '', author));
+      // Iniciais do nome (ex.: "Mariana S." → "MS"), só decorativas.
+      const initials = author.split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0].toUpperCase()).join('');
+      const avatar = element('span', 'review-avatar', initials);
+      avatar.setAttribute('aria-hidden', 'true');
+      const who = element('span', 'review-who');
+      who.append(element('strong', '', author));
+      caption.append(avatar, who);
       const date = formatDate(review.data);
       // Exemplos fictícios nunca exibem uma fonte real (como "Google"): aparecem sempre identificados.
       const source = review.ilustrativa ? 'Avaliação ilustrativa' : clean(review.fonte);
@@ -280,7 +288,12 @@
         }
         if (date && source) meta.append(' · ');
         if (source) meta.append(source);
-        caption.append(meta);
+        who.append(meta);
+      }
+      if (item.classList.contains('is-featured')) {
+        const mark = element('span', 'review-mark', '“');
+        mark.setAttribute('aria-hidden', 'true');
+        card.append(mark);
       }
       card.append(ratingLine, quote, toggle, caption);
       item.append(card);
