@@ -17,6 +17,7 @@ Para usar o Claude Code, abra a pasta completa e leia `CLAUDE.md`. Para trabalha
 - `dist/index.html`: conteúdo, seções, menu, mapa e formulários.
 - `dist/styles.css`: aparência e adaptação para celular e computador.
 - `dist/app.js`: interações, comparações e formulário demonstrativo.
+- `dist/avaliacoes.js`: avaliações de pacientes e links do Google. A seção só aparece quando houver avaliações reais nesse arquivo.
 - `dist/assets/`: fotos, fontes e ícone, incluídos no projeto.
 - `.openai/hosting.json`: identificação e hospedagem do site original no Sites.
 - `CLAUDE.md`: orientações para o Claude Code.

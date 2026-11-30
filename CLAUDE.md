@@ -6,8 +6,9 @@ Este é o código completo de um site odontológico aprovado pelo usuário. O pr
 
 - `dist/index.html`: página, quatro seções, cabeçalho em cápsula, mapa de demonstração e diálogos.
 - `dist/styles.css`: estilos e responsividade. A parte final contém os ajustes mais recentes de desktop, cabeçalho e remoção da numeração. Considere a cascata ao editar.
-- `dist/app.js`: destaques, comparadores de antes/depois, menu, galeria e formulário de demonstração.
+- `dist/app.js`: destaques, comparadores de antes/depois, menu, galeria, formulário de demonstração e montagem da seção de avaliações.
 - `dist/hero-motion.js` controla a animação do dente na abertura. A imagem inicial e os dois vídeos estão em `dist/assets/hero-poster.webp`, `hero-intro.mp4` e `hero-loop.mp4`.
+- `dist/avaliacoes.js`: único lugar para editar as avaliações de pacientes, o link do perfil no Google e o link para deixar avaliação. Contém só dados.
 - `dist/assets/`: imagens, fontes e favicon locais.
 - `index.html`: entrada do GitHub Pages, redireciona para `dist/index.html`. Preserve os caminhos relativos, porque o Pages publica sob `/yumed-odontologia/`.
 - `scripts/dev-server.mjs`: prévia local com recarga ao salvar; não é usado em produção.
@@ -27,7 +28,8 @@ Se houver navegador disponível, confira desktop e celular, especialmente 360, 3
 
 - Preservar fotos existentes, azul-petróleo, marfim, tipografia serifada com itálico e transparências, exceto se o usuário solicitar mudanças.
 - Desktop tem hero alta, texto mais à esquerda e seções alongadas. O usuário gostou do celular; preservar o equilíbrio da versão mobile.
-- Ordem: abertura, tratamentos, sorrisos/tecnologia, clínica. Contato e mapa ficam no rodapé.
+- Ordem: abertura, tratamentos, sorrisos/tecnologia, clínica, avaliações (quando houver), contato e mapa no rodapé.
+- A seção "O que nossos pacientes dizem" (`#avaliacoes`) fica oculta enquanto `dist/avaliacoes.js` não tiver avaliações válidas. Use apenas avaliações reais com o texto original; não preencha média, total ou links sem confirmação.
 - A numeração decorativa foi removida. Os indicadores da hero continuam funcionando sem números.
 - Não inventar depoimentos, pacientes reais, estatísticas ou contatos. As imagens de antes/depois e o mapa são demonstrativos e devem permanecer identificados até receber materiais reais.
 - O formulário não envia dados nem reserva horários. Não simular sucesso de uma integração que não existe.

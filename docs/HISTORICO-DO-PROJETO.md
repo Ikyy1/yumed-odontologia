@@ -65,3 +65,11 @@ O endpoint do mapa respondeu HTTP 200. As verificações de estrutura, links e i
 ## Atualização — numeração decorativa
 
 Removidos os números decorativos dos cabeçalhos das seções e do menu. Os destaques da hero agora usam indicadores discretos sem números, mantendo os três conteúdos e a navegação acessível.
+
+## Atualização — avaliações de pacientes
+
+Nova seção "O que nossos pacientes dizem" (`#avaliacoes`) entre a clínica e a área de contato, imediatamente antes do mapa, com a mesma largura, borda, raio e tipografia do painel de localização. Mostra até três avaliações (nome, nota em estrelas, comentário original, data e fonte quando houver) em colunas no computador e em lista com divisórias a partir de 900px. Comentários longos ganham "Ler mais"; avaliações além da terceira ficam atrás de "Ver mais avaliações". Leitores de tela recebem a nota como "Nota: N de 5 estrelas".
+
+Os dados ficam somente em `dist/avaliacoes.js`. Não havia avaliações reais nem link confirmado do perfil no Google, então a lista foi entregue vazia e a seção permanece oculta (atributo `hidden`) até receber dados válidos. "Ver avaliações no Google" e "Deixar uma avaliação" só aparecem com links https de domínios do Google; a nota média só aparece junto do link do perfil. Entradas incompletas são ignoradas com aviso no console.
+
+Verificado no Chrome sem interface (360, 390, 768, 1024 e 1440px) com dados fictícios em uma cópia temporária, fora do projeto: ordem avaliações → localização, sem rolagem horizontal, "Ler mais", "Ver mais" com foco na primeira avaliação revelada e textos para leitor de tela. Com a lista vazia, a página permanece igual à versão anterior.

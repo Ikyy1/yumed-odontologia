@@ -198,4 +198,151 @@
     $('#edit-booking').focus({preventScroll:true});
   });
   $('#edit-booking').addEventListener('click',()=>{review.hidden=true;form.hidden=false;form.elements.name.focus();});
+
+  // Avaliações de pacientes. Os dados ficam em avaliacoes.js; sem avaliações válidas, a seção continua oculta.
+  try { setupReviews(window.YUMED_AVALIACOES); } catch (error) { console.error('Avaliações não exibidas:', error); }
+
+  function setupReviews(data) {
+    const section = $('#avaliacoes');
+    if (!section || !data || !Array.isArray(data.avaliacoes)) return;
+    const INITIAL = 3;
+    const STEP = 3;
+    const clean = value => typeof value === 'string' ? value.trim() : '';
+    const reviews = data.avaliacoes.filter((item, index) => {
+      const rating = Number(item?.nota);
+      const valid = !!item && !!clean(item.nome) && !!clean(item.comentario) && Number.isInteger(rating) && rating >= 1 && rating <= 5;
+      if (!valid) console.warn(`avaliacoes.js: a avaliação ${index + 1} foi ignorada. Confira nome, nota (inteiro de 1 a 5) e comentário.`);
+      return valid;
+    });
+    if (!reviews.length) return;
+
+    const googleHost = /^(([a-z0-9-]+\.)*google\.com(\.[a-z]{2})?|maps\.app\.goo\.gl|goo\.gl|g\.page|g\.co)$/i;
+    const googleLink = value => {
+      try {
+        const url = new URL(clean(value));
+        return url.protocol === 'https:' && googleHost.test(url.hostname) ? url.href : '';
+      } catch { return ''; }
+    };
+    const starIcon = filled => `<svg class="icon ${filled ? 'is-filled' : 'is-empty'}" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>`;
+    const stars = rating => Array.from({length:5}, (_, i) => starIcon(i < rating)).join('');
+    const formatDate = value => {
+      const raw = clean(value);
+      const match = raw.match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/);
+      if (!match) return raw ? {text:raw} : null;
+      const [, year, month, day] = match.map(Number);
+      const date = new Date(Date.UTC(year, month - 1, day || 1, 12));
+      if (date.getUTCMonth() !== month - 1 || (day && date.getUTCDate() !== day)) return {text:raw};
+      const options = day ? {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'} : {month:'long', year:'numeric', timeZone:'UTC'};
+      return {text:date.toLocaleDateString('pt-BR', options), datetime:raw};
+    };
+    const element = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    };
+
+    const list = $('#reviews-list', section);
+    const items = reviews.map((review, index) => {
+      const rating = Number(review.nota);
+      const author = clean(review.nome);
+      const item = element('li', 'review');
+      item.hidden = index >= INITIAL;
+      const card = element('figure', 'review-card');
+      card.tabIndex = -1;
+      const ratingLine = element('p', 'review-rating');
+      ratingLine.append(element('span', 'sr-only', `Nota: ${rating} de 5 estrelas.`));
+      const starRow = element('span', 'review-stars');
+      starRow.setAttribute('aria-hidden', 'true');
+      starRow.innerHTML = stars(rating);
+      ratingLine.append(starRow);
+      const quote = element('blockquote', 'review-quote');
+      const text = element('p', 'review-text', clean(review.comentario));
+      text.id = `review-text-${index + 1}`;
+      quote.append(text);
+      const toggle = element('button', 'review-toggle');
+      toggle.type = 'button';
+      toggle.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-controls', text.id);
+      toggle.append(element('span', 'review-toggle-label', 'Ler mais'), element('span', 'sr-only', ` o comentário de ${author}`));
+      const caption = element('figcaption', 'review-author');
+      caption.append(element('strong', '', author));
+      const date = formatDate(review.data);
+      const source = clean(review.fonte);
+      if (date || source) {
+        const meta = element('span', 'review-meta');
+        if (date) {
+          const time = element(date.datetime ? 'time' : 'span', '', date.text);
+          if (date.datetime) time.dateTime = date.datetime;
+          meta.append(time);
+        }
+        if (date && source) meta.append(' · ');
+        if (source) meta.append(source);
+        caption.append(meta);
+      }
+      card.append(ratingLine, quote, toggle, caption);
+      item.append(card);
+      return item;
+    });
+    list.replaceChildren(...items);
+    list.style.setProperty('--review-columns', String(Math.min(items.length, 3)));
+
+    const google = googleLink(data.perfilGoogle);
+    const write = googleLink(data.linkNovaAvaliacao);
+    const average = Number(data.notaMedia);
+    const total = Number(data.totalAvaliacoes);
+    const summary = $('#reviews-summary', section);
+    if (google && data.notaMedia != null && data.totalAvaliacoes != null && average >= 1 && average <= 5 && Number.isInteger(total) && total > 0) {
+      const averageText = average.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
+      const totalText = `${total.toLocaleString('pt-BR')} ${total === 1 ? 'avaliação' : 'avaliações'}`;
+      const visible = element('span', 'reviews-summary-visible');
+      visible.setAttribute('aria-hidden', 'true');
+      const star = element('span', 'review-stars');
+      star.innerHTML = starIcon(true);
+      visible.append(star, element('strong', '', averageText), element('span', '', `de 5 · ${totalText} no Google`));
+      summary.replaceChildren(visible, element('span', 'sr-only', `Nota média no Google: ${averageText} de 5 estrelas, em ${totalText}.`));
+      summary.hidden = false;
+    }
+    if (google) { const link = $('#reviews-google', section); link.href = google; link.hidden = false; }
+    if (write) { const link = $('#reviews-write', section); link.href = write; link.hidden = false; }
+
+    const more = $('#reviews-more', section);
+    const footer = $('#reviews-footer', section);
+    let shown = Math.min(INITIAL, items.length);
+    const updateFooter = () => {
+      more.hidden = shown >= items.length;
+      footer.hidden = more.hidden && !google && !write;
+    };
+    const syncToggles = () => items.forEach(item => {
+      if (item.hidden) return;
+      const toggle = $('.review-toggle', item);
+      if (item.classList.contains('is-expanded')) { toggle.hidden = false; return; }
+      const text = $('.review-text', item);
+      toggle.hidden = text.scrollHeight - text.clientHeight < 2;
+    });
+
+    more.addEventListener('click', () => {
+      const next = items.slice(shown, shown + STEP);
+      next.forEach(item => { item.hidden = false; });
+      shown += next.length;
+      updateFooter();
+      syncToggles();
+      if (next[0]) $('.review-card', next[0]).focus();
+    });
+    list.addEventListener('click', event => {
+      const toggle = event.target.closest('.review-toggle');
+      if (!toggle) return;
+      const expanded = toggle.closest('.review').classList.toggle('is-expanded');
+      toggle.setAttribute('aria-expanded', String(expanded));
+      $('.review-toggle-label', toggle).textContent = expanded ? 'Ler menos' : 'Ler mais';
+    });
+
+    updateFooter();
+    section.hidden = false;
+    syncToggles();
+    document.fonts?.ready.then(syncToggles);
+    let frame = 0;
+    window.addEventListener('resize', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(syncToggles); });
+  }
 })();
