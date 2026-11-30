@@ -269,7 +269,8 @@
       const caption = element('figcaption', 'review-author');
       caption.append(element('strong', '', author));
       const date = formatDate(review.data);
-      const source = clean(review.fonte);
+      // Exemplos fictícios nunca exibem uma fonte real (como "Google"): aparecem sempre identificados.
+      const source = review.ilustrativa ? 'Avaliação ilustrativa' : clean(review.fonte);
       if (date || source) {
         const meta = element('span', 'review-meta');
         if (date) {
@@ -287,6 +288,7 @@
     });
     list.replaceChildren(...items);
     list.style.setProperty('--review-columns', String(Math.min(items.length, 3)));
+    $('#reviews-demo', section).hidden = !reviews.some(review => review.ilustrativa);
 
     const google = googleLink(data.perfilGoogle);
     const write = googleLink(data.linkNovaAvaliacao);

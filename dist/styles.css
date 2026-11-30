@@ -394,6 +394,14 @@ body.dialog-open{overflow:hidden}dialog{border:1px solid #ffffff88;padding:0;max
 .reviews-heading h2 em { display: block; margin-top: 3px; }
 .reviews-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; font-size: 12px; color: #dce3e2; }
 .reviews-summary-visible { display: contents; }
+.reviews-aside { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; text-align: right; }
+.reviews-demo { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; max-width: 300px; }
+.reviews-demo-tag { padding: 8px 12px; border: 1px solid #15303e20; border-radius: 30px; background: var(--ivory); color: var(--ink); font-size: 8px; font-weight: 600; letter-spacing: 1.1px; }
+.reviews-demo p { font-size: 11px; line-height: 1.7; color: #c4d3d5; }
+@media (max-width: 650px) {
+  .reviews-aside, .reviews-demo { align-items: flex-start; text-align: left; }
+  .reviews-demo-tag { font-size: 7px; }
+}
 .reviews-summary strong { font-family: var(--serif); font-size: 36px; font-weight: 400; line-height: 1; color: var(--ivory); }
 .review-stars { display: inline-flex; gap: 3px; color: var(--sand); }
 .review-stars .icon { width: 15px; height: 15px; stroke-width: 1.2; }

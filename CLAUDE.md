@@ -29,7 +29,7 @@ Se houver navegador disponível, confira desktop e celular, especialmente 360, 3
 - Preservar fotos existentes, azul-petróleo, marfim, tipografia serifada com itálico e transparências, exceto se o usuário solicitar mudanças.
 - Desktop tem hero alta, texto mais à esquerda e seções alongadas. O usuário gostou do celular; preservar o equilíbrio da versão mobile.
 - Ordem: abertura, tratamentos, sorrisos/tecnologia, clínica, avaliações (quando houver), contato e mapa no rodapé.
-- A seção "O que nossos pacientes dizem" (`#avaliacoes`) fica oculta enquanto `dist/avaliacoes.js` não tiver avaliações válidas. Use apenas avaliações reais com o texto original; não preencha média, total ou links sem confirmação.
+- A seção "O que nossos pacientes dizem" (`#avaliacoes`) fica oculta enquanto `dist/avaliacoes.js` não tiver avaliações válidas. Avaliações reais usam o texto original. Enquanto não houver reais, o arquivo traz exemplos fictícios marcados com `ilustrativa: true`, exibidos com a etiqueta "AVALIAÇÕES ILUSTRATIVAS" e o aviso de que não são de pacientes reais; nunca remova essa marca de um texto inventado nem atribua a ele uma fonte como "Google". Não preencha média, total ou links sem confirmação.
 - A numeração decorativa foi removida. Os indicadores da hero continuam funcionando sem números.
 - Não inventar depoimentos, pacientes reais, estatísticas ou contatos. As imagens de antes/depois e o mapa são demonstrativos e devem permanecer identificados até receber materiais reais.
 - O formulário não envia dados nem reserva horários. Não simular sucesso de uma integração que não existe.
